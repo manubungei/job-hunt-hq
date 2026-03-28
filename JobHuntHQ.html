@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Job Hunt HQ · Emmanuel</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080b12;
+  --s1: #0e1320;
+  --s2: #131928;
+  --s3: #1a2035;
+  --border: #1e2840;
+  --accent: #4fffb0;
+  --blue: #5b9fff;
+  --amber: #ffb347;
+  --rose: #ff6b8a;
+  --violet: #a78bfa;
+  --text: #dde4f0;
+  --muted: #5a6785;
+  --r: 14px;
+  --sidebar-w: 260px;
+  --detail-w: 400px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Figtree', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── DESKTOP LAYOUT ──────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--s1);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.logo-mark { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.5px; }
+.logo-mark em { color: var(--accent); font-style: normal; }
+.logo-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: var(--muted); margin-top: 3px; }
+
+.sidebar-kpis {
+  padding: 16px 14px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.kpi {
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 8px; text-align: center;
+}
+.kpi-n { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.kpi-l { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+.kpi.k-total .kpi-n  { color: var(--blue); }
+.kpi.k-active .kpi-n { color: var(--amber); }
+.kpi.k-iv .kpi-n     { color: var(--accent); }
+.kpi.k-rej .kpi-n    { color: var(--rose); }
+
+.sidebar-nav {
+  padding: 12px 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+.nav-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+  padding: 0 8px; margin-bottom: 6px; margin-top: 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 10px; border-radius: 9px; cursor: pointer;
+  font-size: 0.83rem; font-weight: 500; color: var(--muted);
+  transition: all 0.15s; margin-bottom: 2px;
+  border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--s2); color: var(--text); }
+.nav-item.active { background: var(--s2); color: var(--text); border-color: var(--border); }
+.nav-item.active .nav-dot { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
+.nav-count { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: var(--s3); padding: 1px 7px; border-radius: 10px; color: var(--muted); }
+
+.sidebar-footer {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.sync-status {
+  display: flex; align-items: center; gap: 7px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted);
+}
+.sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.sync-dot.live { background: var(--accent); box-shadow: 0 0 5px var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.btn-sidebar {
+  width: 100%; padding: 9px; border-radius: 9px;
+  font-family: 'Figtree', sans-serif; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-sidebar.primary { background: var(--accent); color: #040a0a; border-color: var(--accent); }
+.btn-sidebar.primary:hover { opacity: 0.88; }
+.btn-sidebar.ghost { background: var(--s2); color: var(--text); }
+.btn-sidebar.ghost:hover { border-color: var(--blue); color: var(--blue); }
+
+/* Main content area */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.main-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+.main-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.btn-hd {
+  padding: 7px 14px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: 1px solid var(--border);
+  font-family: 'Figtree', sans-serif; display: flex; align-items: center; gap: 5px;
+}
+.btn-hd.primary { background: var(--accent); color: #040a0a; border-color: var(--accent); }
+.btn-hd.primary:hover { opacity: 0.88; }
+.btn-hd.ghost { background: var(--s1); color: var(--text); }
+.btn-hd.ghost:hover { border-color: var(--blue); color: var(--blue); }
+.btn-hd.scanning { opacity: 0.5; pointer-events: none; }
+
+/* Cards grid */
+.cards-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+
+/* Card */
+.card {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden; cursor: pointer;
+  transition: all 0.18s; position: relative;
+}
+.card:hover { border-color: #3a5080; transform: translateY(-2px); box-shadow: 0 8px 32px #00000044; }
+.card.flagged { border-color: #4fffb033; }
+.card.flagged::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: linear-gradient(90deg, var(--accent), var(--blue));
+}
+.card.selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue)33; }
+
+.ci { padding: 16px; }
+.ct { display: flex; align-items: flex-start; gap: 12px; }
+
+.avatar {
+  width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 800;
+  border: 1px solid;
+}
+.cinfo { flex: 1; min-width: 0; }
+.crole { font-weight: 600; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cco   { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+
+.sbadge {
+  flex-shrink: 0; padding: 3px 9px; border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px;
+}
+.s-applied   { background:#0f1e35;color:var(--blue) }
+.s-screening { background:#1f1800;color:var(--amber) }
+.s-interview { background:#0a1f16;color:var(--accent) }
+.s-offer     { background:#061a10;color:#00e890 }
+.s-rejected  { background:#1f0c12;color:var(--rose) }
+.s-withdrawn { background:#141414;color:var(--muted) }
+
+.cmeta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.chip  { font-size: 0.68rem; color: var(--muted); display: flex; align-items: center; gap: 3px; }
+
+.pbar { display: flex; gap: 3px; margin-top: 10px; }
+.ps   { flex: 1; height: 3px; border-radius: 2px; background: var(--border); }
+.ps.done    { background: var(--accent); }
+.ps.current { background: var(--amber); }
+
+.esig {
+  margin-top: 9px; padding: 6px 9px; border-radius: 7px;
+  background: var(--s2); font-size: 0.7rem; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+  border-left: 2px solid var(--accent);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.esig.warn   { border-left-color: var(--amber); }
+.esig.danger { border-left-color: var(--rose); }
+
+/* ── DETAIL PANEL (right side on desktop) ────────────────────── */
+.detail-panel {
+  width: var(--detail-w);
+  flex-shrink: 0;
+  background: var(--s1);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+.detail-panel.hidden-desktop {
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border: none;
+}
+
+.detail-hd {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.detail-hd-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.detail-close {
+  background: var(--s2); border: 1px solid var(--border);
+  width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.9rem; color: var(--muted); transition: all 0.2s;
+}
+.detail-close:hover { border-color: var(--rose); color: var(--rose); }
+.detail-role { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 800; }
+.detail-co   { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+.detail-badge { margin-top: 8px; }
+
+.detail-body { flex: 1; overflow-y: auto; padding: 18px 20px; }
+
+/* Timeline */
+.tl { padding-left: 20px; position: relative; }
+.tl::before { content:''; position:absolute; left:6px; top:0; bottom:0; width:1px; background:var(--border); }
+.tli { position: relative; margin-bottom: 16px; }
+.tldot {
+  position: absolute; left: -20px; top: 4px;
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--s1);
+}
+.tldot.done    { background:var(--accent); border-color:var(--accent); box-shadow:0 0 7px #4fffb055; }
+.tldot.current { background:var(--amber);  border-color:var(--amber);  box-shadow:0 0 7px #ffb34755; }
+.tldot.bad     { background:var(--rose);   border-color:var(--rose); }
+.tlt { font-weight: 600; font-size: 0.84rem; }
+.tls { font-size: 0.7rem; color: var(--muted); margin-top: 1px; font-family: 'JetBrains Mono', monospace; }
+
+.sec { margin-bottom: 20px; }
+.sec-hd {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 9px; display: flex; align-items: center; justify-content: space-between;
+}
+.btn-sm {
+  font-size: 0.65rem; padding: 3px 9px; border-radius: 6px;
+  background: var(--s2); border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: all 0.2s;
+}
+.btn-sm:hover { border-color: var(--blue); color: var(--blue); }
+
+.email-card {
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 6px;
+}
+.em-sub { font-weight: 500; font-size: 0.81rem; }
+.em-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); margin-top: 3px; }
+.em-snip { font-size: 0.75rem; color: var(--muted); margin-top: 5px; line-height: 1.5; }
+.em-type { display: inline-block; padding: 1px 7px; border-radius: 20px; font-size: 0.58rem; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; margin-left: 6px; }
+.et-interview { background:#0a1f1655;color:var(--accent); }
+.et-rejected  { background:#1f0c1255;color:var(--rose); }
+.et-offer     { background:#061a1055;color:#00e890; }
+.et-assessment,.et-screening,.et-confirmation { background:#1f180055;color:var(--amber); }
+.et-other { background:var(--s3);color:var(--muted); }
+
+.detail-actions {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 8px;
+  flex-shrink: 0;
+}
+.btn-action {
+  flex: 1; padding: 9px; border-radius: 9px;
+  font-family: 'Figtree', sans-serif; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; border: 1px solid var(--border);
+}
+.btn-action.edit { background: var(--s2); color: var(--text); }
+.btn-action.edit:hover { border-color: var(--blue); color: var(--blue); }
+.btn-action.del { background: var(--s2); color: var(--rose); border-color: #ff6b8a22; }
+.btn-action.del:hover { border-color: var(--rose); }
+
+/* ── MODAL ───────────────────────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0; z-index: 400;
+  background: #00000088; backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px;
+}
+.overlay.on { display: flex; }
+
+.modal-box {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: 18px; width: 100%; max-width: 500px;
+  padding: 28px 24px 24px; max-height: 90vh; overflow-y: auto;
+  animation: fadeUp 0.25s ease;
+}
+@keyframes fadeUp { from{transform:translateY(16px);opacity:0} to{transform:translateY(0);opacity:1} }
+.modal-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 18px; }
+
+label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; margin-top: 12px; }
+input, select, textarea {
+  width: 100%; background: var(--s2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 10px 12px; color: var(--text);
+  font-family: 'Figtree', sans-serif; font-size: 0.88rem; outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--blue); }
+select option { background: var(--s2); }
+textarea { resize: vertical; min-height: 70px; }
+.frow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.btn-main {
+  width: 100%; margin-top: 16px; padding: 12px;
+  background: var(--accent); border: none; border-radius: 10px;
+  font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700;
+  color: #040a0a; cursor: pointer; transition: opacity 0.2s;
+}
+.btn-main:hover { opacity: 0.88; }
+.btn-ghost-modal {
+  width: 100%; margin-top: 8px; padding: 10px;
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 10px; color: var(--muted); cursor: pointer;
+  font-family: 'Figtree', sans-serif; font-size: 0.88rem; transition: all 0.2s;
+}
+.btn-ghost-modal:hover { color: var(--text); border-color: var(--border); }
+
+/* Setup modal */
+.setup-box {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: 18px; width: 100%; max-width: 520px;
+  padding: 28px 24px; max-height: 88vh; overflow-y: auto;
+  animation: fadeUp 0.25s ease;
+}
+.setup-box h2 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+.setup-step { background: var(--s2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.step-num { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent); font-size: 0.82rem; }
+.step-desc { font-size: 0.79rem; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+.step-desc code { background: var(--s3); padding: 1px 5px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--blue); }
+.url-row { display: flex; gap: 7px; margin-top: 10px; }
+.url-row input { flex: 1; }
+.url-row button { background: var(--accent); border: none; border-radius: 8px; padding: 0 16px; color: #040a0a; font-weight: 700; cursor: pointer; font-size: 0.8rem; white-space: nowrap; font-family: 'Figtree', sans-serif; }
+
+/* Setup banner */
+#setupBanner {
+  background: #1a130055; border-bottom: 1px solid #ff930033;
+  padding: 9px 24px; font-size: 0.75rem; color: var(--amber);
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace; flex-shrink: 0;
+}
+#setupBanner a { color: var(--accent); cursor: pointer; text-decoration: underline; }
+#setupBanner.hidden { display: none; }
+
+/* Toast */
+.toast {
+  position: fixed; top: 20px; right: 20px; z-index: 999;
+  background: var(--s2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 18px; font-size: 0.82rem;
+  opacity: 0; transform: translateY(-8px); transition: all 0.3s;
+  pointer-events: none; font-family: 'Figtree', sans-serif;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.ok  { border-color: var(--accent); color: var(--accent); }
+.toast.err { border-color: var(--rose);   color: var(--rose); }
+
+/* Spinner */
+.spin { display:inline-block; width:11px; height:11px; border:2px solid #ffffff33; border-top-color:currentColor; border-radius:50%; animation:spin 0.7s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.empty { text-align:center; padding:60px 20px; color:var(--muted); }
+.empty .ico { font-size:2.6rem; margin-bottom:12px; }
+.empty p { font-size:0.85rem; line-height:1.6; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── MOBILE LAYOUT ───────────────────────────────────────────── */
+/* Mobile: FAB */
+.fab {
+  display: none;
+  position: fixed; bottom: 22px; right: 18px; z-index: 99;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--accent); border: none; cursor: pointer;
+  font-size: 1.4rem; color: #040a0a; font-weight: 700;
+  box-shadow: 0 4px 24px #4fffb055;
+  transition: all 0.2s; align-items: center; justify-content: center;
+}
+.fab:hover { transform: scale(1.08); }
+.fab:active { transform: scale(0.94); }
+
+/* Mobile panel overlay */
+.mobile-panel {
+  display: none;
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--bg); overflow-y: auto;
+  transform: translateX(100%); transition: transform 0.28s ease;
+}
+.mobile-panel.on { transform: translateX(0); }
+.mp-hd {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px;
+  position: sticky; top: 0; background: var(--bg); z-index: 5;
+}
+.back {
+  background: var(--s1); border: 1px solid var(--border);
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1rem; color: var(--text); flex-shrink: 0;
+}
+.mp-body { padding: 18px; }
+
+/* Mobile sheet modal */
+.mobile-sheet {
+  background: var(--s1); border: 1px solid var(--border);
+  border-radius: 22px 22px 0 0; width: 100%; max-width: 600px;
+  padding: 22px 18px 48px; max-height: 92vh; overflow-y: auto;
+  animation: up 0.28s ease;
+}
+@keyframes up { from{transform:translateY(100%);opacity:0} to{transform:translateY(0);opacity:1} }
+.handle { width: 38px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 18px; }
+
+/* Mobile-only tabs */
+.mobile-tabs {
+  display: none;
+  gap: 5px; padding: 8px 14px 10px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.mobile-tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0; padding: 5px 13px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 500; cursor: pointer;
+  background: var(--s1); border: 1px solid var(--border);
+  color: var(--muted); transition: all 0.2s;
+}
+.tab.on { background: var(--accent); color: #040a0a; border-color: var(--accent); font-weight: 700; }
+
+/* Mobile header */
+.mobile-header { display: none; }
+
+@media (max-width: 768px) {
+  .app-shell { display: block; height: auto; overflow: visible; }
+  .sidebar { display: none; }
+  .main { display: block; height: auto; overflow: visible; }
+  .main-header { display: none; }
+  .cards-area { padding: 12px 14px 90px; overflow: visible; height: auto; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .detail-panel { display: none; }
+  .fab { display: flex; }
+  .mobile-panel { display: block; }
+  .mobile-tabs { display: flex; }
+  .mobile-header { display: block; }
+
+  /* Mobile header styles */
+  .mob-hd {
+    background: var(--s1); border-bottom: 1px solid var(--border);
+    padding: 14px 16px 10px; position: sticky; top: 0; z-index: 50;
+  }
+  .mob-hd-top { display: flex; align-items: center; justify-content: space-between; }
+  .mob-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; }
+  .mob-logo em { color: var(--accent); font-style: normal; }
+  .mob-sync { display: flex; align-items: center; gap: 5px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--muted); background: var(--s2); border: 1px solid var(--border); padding: 5px 10px; border-radius: 20px; cursor: pointer; }
+
+  .mob-kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; padding: 10px 14px; }
+  .mob-kpi { background: var(--s1); border: 1px solid var(--border); border-radius: 9px; padding: 9px 6px; text-align: center; }
+  .mob-kpi-n { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; line-height: 1; }
+  .mob-kpi-l { font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: var(--muted); margin-top: 2px; text-transform: uppercase; }
+  .mob-kpi.k-total .mob-kpi-n  { color: var(--blue); }
+  .mob-kpi.k-active .mob-kpi-n { color: var(--amber); }
+  .mob-kpi.k-iv .mob-kpi-n     { color: var(--accent); }
+  .mob-kpi.k-rej .mob-kpi-n    { color: var(--rose); }
+
+  .overlay { align-items: flex-end; padding: 0; }
+  .modal-box { border-radius: 22px 22px 0 0; max-width: 100%; padding: 22px 18px 44px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ── MOBILE HEADER ─────────────────────────────────────────── -->
+<div class="mobile-header">
+  <div id="setupBannerMob" class="hidden" style="background:#1a130055;border-bottom:1px solid #ff930033;padding:8px 16px;font-size:0.72rem;color:var(--amber);font-family:'JetBrains Mono',monospace">
+    ⚠ <a onclick="openSetup()" style="color:var(--accent);cursor:pointer;text-decoration:underline">Connect Google Sheets →</a>
+  </div>
+  <div class="mob-hd">
+    <div class="mob-hd-top">
+      <div class="mob-logo"><em>Job Hunt HQ</em></div>
+      <button class="mob-sync" onclick="triggerSync()">
+        <span id="mobSyncDot" class="sync-dot"></span>
+        <span id="mobSyncTxt">Sync</span>
+      </button>
+    </div>
+    <div class="mob-kpis" style="margin-top:10px">
+      <div class="mob-kpi k-total"><div class="mob-kpi-n" id="mkTotal">–</div><div class="mob-kpi-l">Total</div></div>
+      <div class="mob-kpi k-active"><div class="mob-kpi-n" id="mkActive">–</div><div class="mob-kpi-l">Active</div></div>
+      <div class="mob-kpi k-iv"><div class="mob-kpi-n" id="mkIV">–</div><div class="mob-kpi-l">Interview</div></div>
+      <div class="mob-kpi k-rej"><div class="mob-kpi-n" id="mkRej">–</div><div class="mob-kpi-l">Rejected</div></div>
+    </div>
+  </div>
+  <div class="mobile-tabs" id="mobileTabs">
+    <button class="tab on" onclick="filter('all',this)">All</button>
+    <button class="tab" onclick="filter('applied',this)">Applied</button>
+    <button class="tab" onclick="filter('screening',this)">Screening</button>
+    <button class="tab" onclick="filter('interview',this)">Interview</button>
+    <button class="tab" onclick="filter('offer',this)">Offer</button>
+    <button class="tab" onclick="filter('rejected',this)">Rejected</button>
+  </div>
+</div>
+
+<!-- ── DESKTOP APP SHELL ──────────────────────────────────────── -->
+<div class="app-shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark"><em>Job Hunt HQ</em></div>
+      <div class="logo-sub">Emmanuel · 2026</div>
+    </div>
+
+    <div class="sidebar-kpis">
+      <div class="kpi k-total"><div class="kpi-n" id="kTotal">–</div><div class="kpi-l">Total</div></div>
+      <div class="kpi k-active"><div class="kpi-n" id="kActive">–</div><div class="kpi-l">Active</div></div>
+      <div class="kpi k-iv"><div class="kpi-n" id="kIV">–</div><div class="kpi-l">Interview</div></div>
+      <div class="kpi k-rej"><div class="kpi-n" id="kRej">–</div><div class="kpi-l">Rejected</div></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Filter</div>
+      <div class="nav-item active" onclick="filter('all',this)"><span class="nav-dot"></span>All Applications<span class="nav-count" id="nc-all">0</span></div>
+      <div class="nav-item" onclick="filter('applied',this)"><span class="nav-dot"></span>Applied<span class="nav-count" id="nc-applied">0</span></div>
+      <div class="nav-item" onclick="filter('screening',this)"><span class="nav-dot"></span>Screening<span class="nav-count" id="nc-screening">0</span></div>
+      <div class="nav-item" onclick="filter('interview',this)"><span class="nav-dot"></span>Interview<span class="nav-count" id="nc-interview">0</span></div>
+      <div class="nav-item" onclick="filter('offer',this)"><span class="nav-dot"></span>Offer<span class="nav-count" id="nc-offer">0</span></div>
+      <div class="nav-item" onclick="filter('rejected',this)"><span class="nav-dot"></span>Rejected<span class="nav-count" id="nc-rejected">0</span></div>
+      <div class="nav-item" onclick="filter('withdrawn',this)"><span class="nav-dot"></span>Withdrawn<span class="nav-count" id="nc-withdrawn">0</span></div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sync-status">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncInfo">Not connected</span>
+      </div>
+      <button class="btn-sidebar ghost" onclick="triggerSync()" id="syncBtn">⟳ Sync Gmail</button>
+      <button class="btn-sidebar ghost" onclick="openSetup()">⚙ Connect Sheets</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="main">
+    <div id="setupBanner" class="hidden">
+      ⚠ Apps Script not configured. <a onclick="openSetup()">Connect Google Sheets →</a>
+    </div>
+
+    <div class="main-header">
+      <div>
+        <div class="main-title" id="mainTitle">All Applications</div>
+        <div class="main-sub" id="mainSub">0 applications</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-hd ghost" onclick="triggerSync()" id="syncBtnDt">⟳ Sync</button>
+        <button class="btn-hd primary" onclick="openAdd()">+ Add Application</button>
+      </div>
+    </div>
+
+    <div class="cards-area">
+      <div class="cards-grid" id="cards"></div>
+    </div>
+  </div>
+
+  <!-- Detail Panel (desktop right side) -->
+  <aside class="detail-panel hidden-desktop" id="detailPanel">
+    <div class="detail-hd">
+      <div class="detail-hd-top">
+        <div>
+          <div class="detail-role" id="dRole">–</div>
+          <div class="detail-co" id="dCo">–</div>
+        </div>
+        <button class="detail-close" onclick="closeDetail()">✕</button>
+      </div>
+      <div class="detail-badge" id="dBadge"></div>
+    </div>
+    <div class="detail-body" id="dBody"></div>
+    <div class="detail-actions" id="dActions"></div>
+  </aside>
+
+</div>
+
+<!-- ── FAB (mobile) ──────────────────────────────────────────── -->
+<button class="fab" onclick="openAdd()">＋</button>
+
+<!-- ── MOBILE DETAIL PANEL ───────────────────────────────────── -->
+<div class="mobile-panel" id="mobilePanel">
+  <div class="mp-hd">
+    <button class="back" onclick="closeMobilePanel()">←</button>
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:800" id="mpRole">–</div>
+      <div style="font-size:0.77rem;color:var(--muted);margin-top:2px" id="mpCo">–</div>
+    </div>
+  </div>
+  <div class="mp-body" id="mpBody"></div>
+</div>
+
+<!-- ── ADD MODAL ─────────────────────────────────────────────── -->
+<div class="overlay" id="addModal">
+  <div class="modal-box" id="addBox">
+    <div class="handle" style="display:none" id="mobileHandle"></div>
+    <div class="modal-title" id="modalTitle">New Application</div>
+    <label>Company</label>
+    <input id="fCo" placeholder="e.g. GSK, DeepMind, Unilever">
+    <label>Role / Job Title</label>
+    <input id="fRole" placeholder="e.g. ML Engineer">
+    <div class="frow">
+      <div><label>Status</label>
+        <select id="fSt">
+          <option value="applied">Applied</option>
+          <option value="screening">Screening</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+          <option value="withdrawn">Withdrawn</option>
+        </select>
+      </div>
+      <div><label>Date Applied</label><input type="date" id="fDt"></div>
+    </div>
+    <div class="frow">
+      <div><label>Location</label><input id="fLoc" placeholder="London / Remote"></div>
+      <div><label>Salary (£)</label><input id="fSal" placeholder="55,000"></div>
+    </div>
+    <label>Job URL</label>
+    <input type="url" id="fUrl" placeholder="https://...">
+    <label>Notes</label>
+    <textarea id="fNotes" placeholder="Recruiter, key skills, follow-up dates..."></textarea>
+    <button class="btn-main" onclick="saveApp()">Save Application</button>
+    <button class="btn-ghost-modal" onclick="closeAdd()">Cancel</button>
+  </div>
+</div>
+
+<!-- ── SETUP MODAL ───────────────────────────────────────────── -->
+<div class="overlay" id="setupModal">
+  <div class="setup-box">
+    <h2>🔗 Connect Google Sheets</h2>
+    <p style="font-size:0.77rem;color:var(--muted);margin-top:4px;line-height:1.5">Follow these steps — takes about 10 minutes.</p>
+    <div class="setup-step"><div class="step-num">Step 1</div><div class="step-desc">Go to <code>script.google.com</code> logged into <code>emmanuelkbungei@gmail.com</code> → New Project → paste <strong>JobHuntScript.gs</strong></div></div>
+    <div class="setup-step"><div class="step-num">Step 2</div><div class="step-desc">Run <code>onOpen</code> → open linked Google Sheet → <strong>🎯 Job Hunt HQ → 1. Setup Sheets</strong></div></div>
+    <div class="setup-step"><div class="step-num">Step 3</div><div class="step-desc"><strong>Deploy → New Deployment → Web App</strong>. Execute as: <em>Me</em>. Access: <em>Anyone</em>. Copy the URL.</div></div>
+    <div class="setup-step"><div class="step-num">Step 4</div><div class="step-desc">Paste your Web App URL below and save.</div></div>
+    <label style="margin-top:14px">Web App URL</label>
+    <div class="url-row">
+      <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      <button onclick="saveScriptUrl()">Save</button>
+    </div>
+    <button class="btn-ghost-modal" style="margin-top:12px" onclick="closeSetup()">Close</button>
+  </div>
+</div>
+
+<script>
+// ─── State ────────────────────────────────────────────────────
+const LS_APPS   = 'jhq_v3_apps';
+const LS_EMAILS = 'jhq_v3_emails';
+const LS_URL    = 'jhq_script_url';
+
+let apps      = JSON.parse(localStorage.getItem(LS_APPS)   || '[]');
+let emails    = JSON.parse(localStorage.getItem(LS_EMAILS) || '[]');
+let scriptUrl = localStorage.getItem(LS_URL) || '';
+let curFilter = 'all';
+let editId    = null;
+let activeId  = null;
+const isMobile = () => window.innerWidth <= 768;
+
+// ─── URL / Setup ──────────────────────────────────────────────
+function saveScriptUrl() {
+  const val = document.getElementById('scriptUrl').value.trim();
+  if (!val.startsWith('https://script.google.com')) { toast('Enter a valid Apps Script URL','err'); return; }
+  scriptUrl = val;
+  localStorage.setItem(LS_URL, val);
+  closeSetup();
+  updateConnectionUI();
+  toast('Connected! Syncing…','ok');
+  syncFromSheet();
+}
+
+function updateConnectionUI() {
+  const connected = !!scriptUrl;
+  // desktop banner
+  document.getElementById('setupBanner').classList.toggle('hidden', connected);
+  // mobile banner
+  const mb = document.getElementById('setupBannerMob');
+  if (mb) mb.classList.toggle('hidden', connected);
+  // dot + info
+  const dot  = document.getElementById('syncDot');
+  const info = document.getElementById('syncInfo');
+  const mdot = document.getElementById('mobSyncDot');
+  if (connected) {
+    dot.className = 'sync-dot live';
+    if (mdot) mdot.className = 'sync-dot live';
+    info.textContent = 'Sheets connected · hourly scan';
+  } else {
+    dot.className = 'sync-dot';
+    if (mdot) mdot.className = 'sync-dot';
+    info.textContent = 'Not connected';
+  }
+}
+
+// ─── Sync ─────────────────────────────────────────────────────
+async function syncFromSheet() {
+  if (!scriptUrl) return;
+  setSyncing(true);
+  try {
+    const [r1, r2] = await Promise.all([
+      fetch(scriptUrl + '?action=getApps&t=' + Date.now()).then(r=>r.json()),
+      fetch(scriptUrl + '?action=getEmails&t=' + Date.now()).then(r=>r.json()).catch(()=>({success:false}))
+    ]);
+    if (r1.success && r1.data) { apps = r1.data.map(norm); localStorage.setItem(LS_APPS, JSON.stringify(apps)); }
+    if (r2.success && r2.data) { emails = r2.data; localStorage.setItem(LS_EMAILS, JSON.stringify(emails)); }
+    renderAll();
+    toast('Synced ✓','ok');
+  } catch(e) { toast('Sync failed — check URL','err'); }
+  setSyncing(false);
+}
+
+async function triggerSync() {
+  if (!scriptUrl) { openSetup(); return; }
+  setSyncing(true);
+  try { await fetch(scriptUrl + '?action=scan&t=' + Date.now()); } catch(e) {}
+  await syncFromSheet();
+}
+
+function setSyncing(on) {
+  const btns = [document.getElementById('syncBtn'), document.getElementById('syncBtnDt')];
+  const mob  = document.getElementById('mobSyncTxt');
+  btns.forEach(b => { if(b) { b.classList.toggle('scanning', on); b.innerHTML = on ? '<span class="spin"></span> Syncing' : '⟳ Sync Gmail'; }});
+  if (mob) mob.textContent = on ? '…' : 'Sync';
+}
+
+function norm(r) {
+  if (Array.isArray(r)) return { id:r[0],company:r[1],role:r[2],status:r[3],date:r[4],location:r[5],salary:r[6],url:r[7],notes:r[8],lastEmailDate:r[9],lastEmailSubject:r[10],lastEmailType:r[11],dateAdded:r[12] };
+  return r;
+}
+
+// ─── Push to sheet ────────────────────────────────────────────
+async function pushApp(app) {
+  if (!scriptUrl) return;
+  try { await fetch(scriptUrl, { method:'POST', body:JSON.stringify({action:'addApp',...app}), headers:{'Content-Type':'application/json'} }); } catch(e) {}
+}
+async function pushStatus(id, status) {
+  if (!scriptUrl) return;
+  try { await fetch(scriptUrl, { method:'POST', body:JSON.stringify({action:'updateStatus',id,status}), headers:{'Content-Type':'application/json'} }); } catch(e) {}
+}
+
+// ─── Render ───────────────────────────────────────────────────
+function renderAll() { updateKPIs(); renderCards(); updateNavCounts(); }
+
+function updateKPIs() {
+  const t  = apps.length;
+  const ac = apps.filter(a=>!['rejected','withdrawn','offer'].includes(a.status)).length;
+  const iv = apps.filter(a=>a.status==='interview').length;
+  const rj = apps.filter(a=>a.status==='rejected').length;
+  // desktop
+  ['kTotal','kActive','kIV','kRej'].forEach((id,i)=>{ const el=document.getElementById(id); if(el) el.textContent=[t,ac,iv,rj][i]; });
+  // mobile
+  ['mkTotal','mkActive','mkIV','mkRej'].forEach((id,i)=>{ const el=document.getElementById(id); if(el) el.textContent=[t,ac,iv,rj][i]; });
+  // main subtitle
+  const sub = document.getElementById('mainSub');
+  if (sub) {
+    const filtered = curFilter==='all' ? apps : apps.filter(a=>a.status===curFilter);
+    sub.textContent = `${filtered.length} application${filtered.length!==1?'s':''}`;
+  }
+}
+
+function updateNavCounts() {
+  const statuses = ['all','applied','screening','interview','offer','rejected','withdrawn'];
+  statuses.forEach(s => {
+    const el = document.getElementById('nc-'+s);
+    if (el) el.textContent = s==='all' ? apps.length : apps.filter(a=>a.status===s).length;
+  });
+}
+
+function renderCards() {
+  const el = document.getElementById('cards');
+  let list = curFilter==='all' ? apps : apps.filter(a=>a.status===curFilter);
+  list = [...list].sort((a,b)=>new Date(b.dateAdded||0)-new Date(a.dateAdded||0));
+  if (!list.length) {
+    el.innerHTML = `<div class="empty"><div class="ico">🎯</div><p>${curFilter==='all'?'No applications yet.<br>Tap + to add your first one.':'No applications in this stage.'}</p></div>`;
+    return;
+  }
+  el.innerHTML = list.map(cardHTML).join('');
+}
+
+// ─── Card helpers ─────────────────────────────────────────────
+const LC=['#3d5afe','#e91e63','#00897b','#f4511e','#8e24aa','#039be5','#c0ca33','#fb8c00','#6d4c41','#00838f'];
+function lc(s){let h=0;for(let c of(s||''))h=(h*31+c.charCodeAt(0))%LC.length;return LC[h];}
+function ini(s){return(s||'?').split(/\s+/).map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'?';}
+function fd(d){if(!d)return'';const dt=new Date(d);if(isNaN(dt))return String(d).slice(0,10);return dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});}
+
+const SO=['applied','screening','interview','offer'];
+function progressHTML(status){
+  const idx=SO.indexOf(status);
+  if(idx<0)return'';
+  return`<div class="pbar">${SO.map((_,i)=>`<div class="ps ${i<idx?'done':i===idx?'current':''}"></div>`).join('')}</div>`;
+}
+
+function cardHTML(app){
+  const c=lc(app.company||'');
+  const em=app.lastEmailSubject;
+  const et=app.lastEmailType;
+  const ecls=et==='rejected'?'danger':(et==='interview'||et==='offer')?'':'warn';
+  const sel=activeId===app.id?'selected':'';
+  return`<div class="card ${em?'flagged':''} ${sel}" onclick="openDetail('${app.id}')">
+    <div class="ci">
+      <div class="ct">
+        <div class="avatar" style="background:${c}18;color:${c};border-color:${c}33">${ini(app.company)}</div>
+        <div class="cinfo"><div class="crole">${app.role||'–'}</div><div class="cco">${app.company||'–'}</div></div>
+        <span class="sbadge s-${app.status||'applied'}">${app.status||'applied'}</span>
+      </div>
+      <div class="cmeta">
+        ${app.date?`<span class="chip">📅 ${fd(app.date)}</span>`:''}
+        ${app.location?`<span class="chip">📍 ${app.location}</span>`:''}
+        ${app.salary?`<span class="chip">💷 ${app.salary}</span>`:''}
+      </div>
+      ${progressHTML(app.status)}
+      ${em?`<div class="esig ${ecls}">📧 ${em}</div>`:''}
+    </div>
+  </div>`;
+}
+
+// ─── Filter ───────────────────────────────────────────────────
+function filter(status, btn) {
+  curFilter = status;
+  // desktop nav
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  // mobile tabs
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  if (btn) {
+    btn.classList.add(btn.classList.contains('tab') ? 'on' : 'active');
+    // also update the sibling list
+    const isTab = btn.classList.contains('tab');
+    if (isTab) {
+      document.querySelectorAll('.nav-item').forEach(n=>{ if(n.textContent.trim().startsWith(status==='all'?'All':status.charAt(0).toUpperCase()+status.slice(1))) n.classList.add('active'); });
+    } else {
+      document.querySelectorAll('.tab').forEach(t=>{ if(t.textContent.trim().toLowerCase().startsWith(status)) t.classList.add('on'); });
+    }
+  }
+  const labels={all:'All Applications',applied:'Applied',screening:'Screening',interview:'Interviews',offer:'Offers 🎉',rejected:'Rejected',withdrawn:'Withdrawn'};
+  const titleEl=document.getElementById('mainTitle');
+  if(titleEl) titleEl.textContent=labels[status]||status;
+  updateKPIs();
+  renderCards();
+}
+
+// ─── Detail (desktop) ─────────────────────────────────────────
+function openDetail(id) {
+  activeId = id;
+  const app = apps.find(a=>a.id===id);
+  renderCards(); // re-render to show selected state
+
+  if (isMobile()) {
+    // Mobile: slide-in panel
+    document.getElementById('mpRole').textContent = app.role;
+    document.getElementById('mpCo').textContent   = app.company;
+    document.getElementById('mpBody').innerHTML   = detailBodyHTML(app);
+    document.getElementById('mobilePanel').classList.add('on');
+  } else {
+    // Desktop: right panel
+    document.getElementById('dRole').textContent = app.role;
+    document.getElementById('dCo').textContent   = app.company;
+    document.getElementById('dBadge').innerHTML  = `<span class="sbadge s-${app.status}">${app.status}</span>`;
+    document.getElementById('dBody').innerHTML   = detailBodyHTML(app);
+    document.getElementById('dActions').innerHTML = `
+      <button class="btn-action edit" onclick="openAdd('${id}')">Edit</button>
+      <button class="btn-action del" onclick="delApp('${id}')">Delete</button>
+      ${app.url?`<button class="btn-action edit" onclick="window.open('${app.url}','_blank')">View Post</button>`:''}
+    `;
+    document.getElementById('detailPanel').classList.remove('hidden-desktop');
+  }
+}
+
+function detailBodyHTML(app) {
+  const idx = SO.indexOf(app.status);
+  const stages=[{l:'Application Sent',i:'📤'},{l:'Screening / Assessment',i:'🔍'},{l:'Interview Stage',i:'🎤'},{l:'Offer Received',i:'🎉'}];
+  const tl = `<div class="tl">${stages.map((s,i)=>{
+    const done=i<idx,cur=i===idx;
+    return`<div class="tli"><div class="tldot ${done?'done':cur?'current':''}"></div>
+      <div class="tlt" style="color:${done?'var(--accent)':cur?'var(--amber)':'var(--muted)'}">${s.i} ${s.l}</div>
+      <div class="tls">${done?'Completed':cur?'Current stage':'Upcoming'}</div></div>`;
+  }).join('')}${app.status==='rejected'?`<div class="tli"><div class="tldot bad"></div><div class="tlt" style="color:var(--rose)">❌ Not Selected</div></div>`:''}</div>`;
+
+  const appEmails=emails.filter(e=>e.appId===app.id||(e.company||'').toLowerCase()===app.company.toLowerCase());
+  const emailsHTML=appEmails.length
+    ?appEmails.map(e=>`<div class="email-card">
+        <div class="em-sub">${e.subject||'(no subject)'}<span class="em-type et-${e.type||'other'}">${e.type||'other'}</span></div>
+        <div class="em-meta">${e.from||''} · ${fd(e.date)}</div>
+        <div class="em-snip">${(e.snippet||'').slice(0,200)}</div>
+      </div>`).join('')
+    :`<div style="color:var(--muted);font-size:0.78rem;padding:4px 0">No emails logged yet. Tap Sync to scan Gmail.</div>`;
+
+  return`
+    <div class="sec"><div class="sec-hd">Progress</div>${tl}</div>
+    <div class="sec"><div class="sec-hd">Gmail Emails<button class="btn-sm" onclick="triggerSync()">Refresh</button></div>${emailsHTML}</div>
+    ${app.notes?`<div class="sec"><div class="sec-hd">Notes</div><div style="font-size:0.8rem;color:var(--muted);line-height:1.6">${app.notes}</div></div>`:''}
+    ${app.url?`<a href="${app.url}" target="_blank" style="display:block;text-align:center;margin-top:8px;color:var(--blue);font-size:0.77rem">View Job Posting →</a>`:''}
+    <div style="display:flex;gap:8px;margin-top:14px" class="mobile-only-actions">
+      <button class="btn-action edit" onclick="openAdd('${app.id}');closeMobilePanel()">Edit</button>
+      <button class="btn-action del" onclick="delApp('${app.id}')">Delete</button>
+    </div>`;
+}
+
+function closeDetail() {
+  activeId = null;
+  document.getElementById('detailPanel').classList.add('hidden-desktop');
+  renderCards();
+}
+function closeMobilePanel() { document.getElementById('mobilePanel').classList.remove('on'); activeId=null; renderCards(); }
+
+// ─── Add/Edit Modal ───────────────────────────────────────────
+function openAdd(id=null) {
+  editId = id;
+  document.getElementById('modalTitle').textContent = id ? 'Edit Application' : 'New Application';
+  const mh = document.getElementById('mobileHandle');
+  if (mh) mh.style.display = isMobile() ? 'block' : 'none';
+
+  if (id) {
+    const a=apps.find(x=>x.id===id);
+    document.getElementById('fCo').value    = a.company||'';
+    document.getElementById('fRole').value  = a.role||'';
+    document.getElementById('fSt').value    = a.status||'applied';
+    document.getElementById('fDt').value    = a.date?new Date(a.date).toISOString().slice(0,10):'';
+    document.getElementById('fLoc').value   = a.location||'';
+    document.getElementById('fSal').value   = a.salary||'';
+    document.getElementById('fUrl').value   = a.url||'';
+    document.getElementById('fNotes').value = a.notes||'';
+  } else {
+    ['fCo','fRole','fLoc','fSal','fUrl','fNotes'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('fSt').value = 'applied';
+    document.getElementById('fDt').value = new Date().toISOString().slice(0,10);
+  }
+
+  // mobile: bottom sheet; desktop: center modal
+  const box = document.getElementById('addBox');
+  if (isMobile()) { box.className='mobile-sheet'; } else { box.className='modal-box'; }
+  const ov = document.getElementById('addModal');
+  ov.style.alignItems = isMobile() ? 'flex-end' : 'center';
+  ov.classList.add('on');
+}
+function closeAdd() { document.getElementById('addModal').classList.remove('on'); editId=null; }
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+
+async function saveApp() {
+  const co=document.getElementById('fCo').value.trim();
+  const role=document.getElementById('fRole').value.trim();
+  if(!co||!role){toast('Company and Role are required','err');return;}
+  const app={
+    id:editId||uid(), company:co, role,
+    status:document.getElementById('fSt').value,
+    date:document.getElementById('fDt').value,
+    location:document.getElementById('fLoc').value,
+    salary:document.getElementById('fSal').value,
+    url:document.getElementById('fUrl').value,
+    notes:document.getElementById('fNotes').value,
+    dateAdded:editId?(apps.find(a=>a.id===editId)||{}).dateAdded:new Date().toISOString(),
+    lastEmailSubject:'', lastEmailType:''
+  };
+  if(editId){
+    const idx=apps.findIndex(a=>a.id===editId);
+    apps[idx]={...apps[idx],...app};
+    await pushStatus(app.id, app.status);
+  } else {
+    apps.push(app);
+    await pushApp(app);
+  }
+  localStorage.setItem(LS_APPS, JSON.stringify(apps));
+  closeAdd();
+  renderAll();
+  if(activeId===editId) openDetail(editId);
+  toast(editId?'Updated ✓':'Application added ✓','ok');
+}
+
+function delApp(id){
+  if(!confirm('Delete this application?'))return;
+  apps=apps.filter(a=>a.id!==id);
+  localStorage.setItem(LS_APPS,JSON.stringify(apps));
+  closeDetail(); closeMobilePanel();
+  renderAll();
+  toast('Deleted','ok');
+}
+
+// ─── Setup modal ──────────────────────────────────────────────
+function openSetup(){document.getElementById('scriptUrl').value=scriptUrl;document.getElementById('setupModal').classList.add('on');}
+function closeSetup(){document.getElementById('setupModal').classList.remove('on');}
+
+// ─── Toast ────────────────────────────────────────────────────
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className=`toast ${type} show`;
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+// ─── Close overlays on backdrop ───────────────────────────────
+document.getElementById('addModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeAdd();});
+document.getElementById('setupModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeSetup();});
+
+// ─── Init ─────────────────────────────────────────────────────
+updateConnectionUI();
+renderAll();
+if(scriptUrl) syncFromSheet();
+</script>
+</body>
+</html>
